@@ -44,7 +44,7 @@ You may not:
 - reverse engineer, decompile or disassemble the Software, or circumvent or attempt to circumvent its licence enforcement or device registration, except to the extent such a restriction is prohibited by applicable law;
 - remove or alter proprietary notices.
 
-## 5. Updates {#updates}
+## 5. Updates
 
 Updates are provided at the Licensor’s discretion. Licences and registrations carry over across updates. The Licensor may change how licence enforcement works in an update; codes already issued keep the grants they were sold with.
 
