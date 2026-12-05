@@ -405,13 +405,15 @@ def auto_tag(layer, strict=None):
 
 def auto_link_anchors(layer, anchor_names=None, exclude=None, all_masters=False, strict=None):
     """Auto-link anchors on ``layer``: an x/y-intersection link onto a
-    curve the anchor sits on, else a link to the nearest on-curve node.
-    Already-linked anchors are left alone. ``anchor_names`` restricts the
-    run to the anchors matching those patterns (``None`` = every anchor);
-    ``exclude`` removes the anchors matching its patterns. Patterns take
-    ``*`` wildcards: ``"*top*"`` covers ``top``, ``_top``, ``topright``,
-    ``_topright``. ``all_masters`` auto-links every compatible master on
-    its own geometry. ``.count`` is the number of anchors linked."""
+    curve the anchor sits on, else a link to the nearest on-curve node
+    within 220/1000 of the UPM (an anchor farther from every node stays
+    unlinked). Already-linked anchors are left alone. ``anchor_names``
+    restricts the run to the anchors matching those patterns (``None`` =
+    every anchor); ``exclude`` removes the anchors matching its patterns.
+    Patterns take ``*`` wildcards: ``"*top*"`` covers ``top``, ``_top``,
+    ``topright``, ``_topright``. ``all_masters`` auto-links every
+    compatible master on its own geometry. ``.count`` is the number of
+    anchors linked."""
     return _wrap(
         _api.autoLinkAnchorsOnLayer_anchorNames_excludeAnchorNames_allMasters_(
             layer,

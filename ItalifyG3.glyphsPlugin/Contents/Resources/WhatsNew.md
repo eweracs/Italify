@@ -17,6 +17,42 @@ See RELEASING.md.
 
 ## [Unreleased]
 
+## [0.37.0] – 2026-12-05
+
+### Added
+
+- **Auto-Set Curve Flow for Terminals.** Right-click in the Italify
+  Tagger, or choose *Glyph ▸ Italify* to set the Curve Flow of a
+  terminal’s two curve corners automatically. Hold Option for all
+  masters.
+
+### Changed
+
+- **Improved Terminal auto-detection.** If a terminal lies under
+  a path, it is no longer picked up automatically, since it isn’t a
+  visible edge. Tag it with *Toggle Terminal* if you want it treated as
+  a terminal.
+- **Use Tab in the Italify Tagger**, just like in Glyphs’ Select
+  tool, to jump from one node to the next.
+
+### Fixed
+
+- **Small French translation fix.** Notices of modified parameters now
+  read “Valeurs modifiées : **Police**.” and so on.
+- **Match the Terminals between filter and tagger.** In some edge cases,
+  the displayed Terminal tags didn’t match what the filter treated.
+- **Handles can’t be Extras on Diagonals.** This was previously not
+  enforced and led to unintended behaviour.
+- **Open-corner terminals stay in place.** A tagged terminal with an
+  open corner could send its corner node far off when the correction
+  moved the curve back past the corner. Fixed.
+- **Auto-Link Anchors respects allowed node types better.** Previously,
+  anchors would link to nodes very far away if no allowed node type was
+  found closer by. This unintended behaviour is now fixed.
+- **Better handling of nodes not quite on extremes.** If a smooth curve
+  node’s handles are not orthogonally aligned, Italify now handles this
+  better. However, keeping nodes on extremes is still strongly recommended.
+
 ## [0.36.0] – 2026-11-27
 
 ### Changed
