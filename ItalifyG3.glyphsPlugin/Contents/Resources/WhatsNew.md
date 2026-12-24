@@ -17,6 +17,73 @@ See RELEASING.md.
 
 ## [Unreleased]
 
+## [0.38.0] – 2026-12-24
+
+### Added
+
+- **Recognition of terminals using open corners.** Added support for
+  more constructions of terminals.
+- **Link masters instead of propagating.** *Glyph → Italify → Link
+  Masters…* lets you set a master from which other masters should
+  import their Italify data (diagonals, tags, anchor links).
+- **Set the source for many glyphs at once.** No need to open the filter
+  to set *Generate from* anymore. You can now use *Glyph → Italify →
+  Generate from…* to do the same.
+- **Reworked terminal settings.** Hover over a terminal to access its
+  settings: angle and position on the inside, Curve Flow on the outside.
+  Select multiple terminals to set their properties in one go.
+- **Batch-set node settings.** Adjusting a Fix Point value or Curve Flow
+  now sets every selected node with the same tag.
+- **Terminal Curve Flow in the Python API.** Scripts can read and adjust a
+  terminal’s Curve Flow with `terminal_curve_flow` and
+  `set_terminal_curve_flow` – see the Python API page.
+
+### Changed
+
+- **Cancel now cancels *Generate from* too.** A source chosen in the
+  filter window is only saved when you click *Apply*.
+- **More compact *Auto* menu.** The functions for automatic settings are
+  now bundled in *Glyph → Italify → Auto*: *Tag Diagonals* and *Link
+  Anchors*.
+- **Curve Flow is set automatically for terminals.** For a terminal with a
+  curve on each side, Italify now sets the Curve Flow itself and updates
+  automatically. To adjust it, click the Curve Flow button outside the
+  terminal and drag right on the canvas – hold ⇧ to move both extreme lines
+  at once – or click *Auto* to go back.
+- **Better terminal detection.** Italify now recognises terminals it used
+  to miss, such as those of commas, ogoneks and the foot of a *7*, and no
+  longer mistakes the narrow joints of letters like *b*, *h* and *q* for
+  terminals. These glyphs can come out differently than before.
+- **Simpler horizontal and vertical terminal handling.** The *Keep
+  terminals* sliders now apply only to terminals at an angle. A
+  horizontal cut stays horizontal and a vertical one follows the slant,
+  unless you give it settings of its own. This replaces the old setting
+  *Only detect non-orthogonal terminals*.
+- **More efficient tag storage.** Italify stores its information on
+  diagonals far more compactly, which makes tagged fonts up to a quarter
+  smaller. Your files are converted when you open them. Note that this
+  makes files unreadable for older Italify versions, so make sure you
+  are up to date.
+- **Auto-linking skips corner nodes by default.** *Auto-Link Anchors* now
+  links an anchor away from any curve to the nearest smooth node rather
+  than a corner. To link to corners as before, tick *Corner nodes* under
+  *Auto-link anchors to* in *Settings → Advanced*.
+
+### Fixed
+
+- **Added missing *Remove Anchor Link* to the context menu.** With
+  linked anchors selected, this now appears in the context
+  menu. Previously, it was only available through a keyboard shortcut.
+- **Correct position/angle for left-facing vertical terminals.**
+  An unexpected edge case bug got squashed.
+- **Some fixes concerning curve/line corners.** This concerns corners
+  at orthogonal lines, or very small open corners.
+- **Improved handling of curves missing extremes.** Some edge cases with
+  exploding outlines and collapsing corners are fixed.
+- **Terminals keep their corners when *Position* is below 100 %.** On some
+  terminals cut at an angle, one corner could end up far outside the
+  glyph, or stay behind while the other one moved.
+
 ## [0.37.0] – 2026-12-05
 
 ### Added

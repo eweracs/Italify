@@ -49,7 +49,7 @@ __all__ = [
     "diagonal_ids", "corners", "extras", "is_corrupted", "is_flipped",
     "anchored_edge", "hinge_corners", "linked_nodes", "linked_anchors",
     "fix_point", "curve_flow", "has_no_curve_correction", "has_inktrap", "terminal",
-    "terminal_angle", "terminal_position",
+    "terminal_angle", "terminal_position", "terminal_curve_flow",
     # diagonal objects
     "diagonal", "diagonals",
     # diagonals
@@ -60,7 +60,7 @@ __all__ = [
     "add_extras", "remove_extras",
     # tag flags
     "set_fix_point", "set_curve_flow", "set_no_curve_correction", "set_inktrap", "set_terminal",
-    "set_terminal_angle", "set_terminal_position",
+    "set_terminal_angle", "set_terminal_position", "set_terminal_curve_flow",
     # anchor links
     "link_anchor", "unlink_anchor",
     # bulk
@@ -262,6 +262,17 @@ def terminal_position(node):
     return None if value is None else float(value)
 
 
+def terminal_curve_flow(node):
+    """The terminal’s Curve Flow adjustments on the terminal ``node``
+    bounds, as an ``(inner, outer)`` tuple: how far each side’s extreme
+    line sits from Auto, as a share of the terminal’s width (−0.5–0.5) –
+    ``0.0`` where the side is on Auto. Auto lays the two lines as far
+    apart as the stroke is thick, following the outline. The values sit
+    on both endpoints, so either identifies the terminal."""
+    inner, outer = _api.terminalCurveFlowForNode_(node)
+    return (float(inner), float(outer))
+
+
 # -- Diagonals -------------------------------------------------------------
 
 def add_diagonal(layer, nodes, all_masters=False, strict=None):
@@ -364,8 +375,8 @@ def set_terminal(layer, node_a, node_b, on, all_masters=False, strict=None):
 def set_terminal_angle(layer, node_a, node_b, value, all_masters=False, strict=None):
     """Give the terminal between ``node_a`` and ``node_b`` its own Keep
     terminals → Angle: ``value`` (0–1) replaces the filter’s amount for
-    this terminal only; ``None`` removes the override. What the tagger’s
-    diamond knob writes."""
+    this terminal only; ``None`` removes the override. What the *Angle*
+    setting in the tagger’s terminal settings writes."""
     return _wrap(
         _api.setTerminalAngleOnLayer_nodeA_nodeB_value_allMasters_(
             layer, node_a, node_b, None if value is None else float(value), all_masters),
@@ -378,10 +389,30 @@ def set_terminal_position(layer, node_a, node_b, value, all_masters=False, stric
     terminals → Position: ``value`` replaces the filter’s amount for this
     terminal only – 0 where the curve correction carries the cut, 1 where
     a plain slant puts it, and anything in −1–2 to overshoot either way;
-    ``None`` removes the override. What the tagger’s round knob writes."""
+    ``None`` removes the override. What the *Position* setting in the
+    tagger’s terminal settings writes."""
     return _wrap(
         _api.setTerminalPositionOnLayer_nodeA_nodeB_value_allMasters_(
             layer, node_a, node_b, None if value is None else float(value), all_masters),
+        strict,
+    )
+
+
+def set_terminal_curve_flow(layer, node_a, node_b, inner=None, outer=None, all_masters=False, strict=None):
+    """Adjust the Curve Flow of the terminal between ``node_a`` and
+    ``node_b``: ``inner`` / ``outer`` move that side’s extreme line out
+    (positive) or in (negative) from Auto, as a share of the terminal’s
+    width (−0.5–0.5, stored to whole percent); ``0`` puts a side back on
+    Auto, ``None`` leaves it as it is. Both sides in one undo step. What
+    dragging a handle in the tagger’s terminal settings writes. Only a
+    terminal with a curve on each side gets Auto Curve Flow – on any
+    other segment the values are kept but not read."""
+    return _wrap(
+        _api.setTerminalCurveFlowOnLayer_nodeA_nodeB_inner_outer_allMasters_(
+            layer, node_a, node_b,
+            None if inner is None else float(inner),
+            None if outer is None else float(outer),
+            all_masters),
         strict,
     )
 
