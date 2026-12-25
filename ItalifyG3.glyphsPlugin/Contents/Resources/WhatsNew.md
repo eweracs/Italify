@@ -17,6 +17,14 @@ See RELEASING.md.
 
 ## [Unreleased]
 
+## [0.38.1] – 2026-12-25
+
+### Added
+
+- **A new [Italify forum](https://italify.discourse.group) is live.** Ask
+  your questions, report problems or request features and improvements.
+  Come and say hi!
+
 ## [0.38.0] – 2026-12-24
 
 ### Added
