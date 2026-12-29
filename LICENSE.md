@@ -70,4 +70,4 @@ This agreement is governed by the laws of the Federal Republic of Germany, exclu
 
 ---
 
-Questions about licensing: [sebastian.carewe@googlemail.com](mailto:sebastian.carewe@googlemail.com)
+Questions about licensing: [hello@italify.sebastiancarewe.com](mailto:hello@italify.sebastiancarewe.com)
