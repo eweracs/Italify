@@ -235,41 +235,44 @@ def has_inktrap(node):
     return bool(_api.hasInktrapForNode_(node))
 
 
-def terminal(node):
-    """The segment’s Terminal override for ``node``: ``True`` (force
+def terminal(node, other=None):
+    """The Terminal override of the terminal ``node`` bounds: ``True`` (force
     terminal), ``False`` (opt out), or ``None`` (auto detection decides).
-    The tag sits on both endpoints, so either identifies the segment."""
-    value = _api.terminalOverrideForNode_(node)
+    The tag sits on both endpoints, so either identifies the segment. A node
+    between two tagged terminals says something about each: pass the segment’s
+    ``other`` end to say which one is meant."""
+    value = _api.terminalOverrideForNode_(node) if other is None else _api.terminalOverrideFrom_to_(node, other)
     return None if value is None else bool(value)
 
 
-def terminal_angle(node):
+def terminal_angle(node, other=None):
     """The per-terminal *angle* override on the terminal ``node`` bounds:
     a float in 0–1 that replaces the filter’s Keep terminals → Angle for
-    this one terminal, or ``None`` when it follows the filter. The value
-    sits on both endpoints, so either identifies the terminal."""
-    value = _api.terminalAngleOverrideForNode_(node)
+    this one terminal, or ``None`` when it follows the filter. ``other`` as
+    for :func:`terminal`."""
+    value = _api.terminalAngleOverrideForNode_(node) if other is None else _api.terminalAngleOverrideFrom_to_(node, other)
     return None if value is None else float(value)
 
 
-def terminal_position(node):
+def terminal_position(node, other=None):
     """The per-terminal *position* override (see :func:`terminal_angle`):
     a float in −1–2 – 0 is where the curve correction carries the cut
     (its corners at the same t), 1 where a plain slant puts it, beyond
     that range it overshoots along the adjoining segments – or ``None``
-    when the terminal follows the filter."""
-    value = _api.terminalPositionOverrideForNode_(node)
+    when the terminal follows the filter. ``other`` as for
+    :func:`terminal`."""
+    value = _api.terminalPositionOverrideForNode_(node) if other is None else _api.terminalPositionOverrideFrom_to_(node, other)
     return None if value is None else float(value)
 
 
-def terminal_curve_flow(node):
+def terminal_curve_flow(node, other=None):
     """The terminal’s Curve Flow adjustments on the terminal ``node``
     bounds, as an ``(inner, outer)`` tuple: how far each side’s extreme
     line sits from Auto, as a share of the terminal’s width (−0.5–0.5) –
     ``0.0`` where the side is on Auto. Auto lays the two lines as far
-    apart as the stroke is thick, following the outline. The values sit
-    on both endpoints, so either identifies the terminal."""
-    inner, outer = _api.terminalCurveFlowForNode_(node)
+    apart as the stroke is thick, following the outline. ``other`` as for
+    :func:`terminal`."""
+    inner, outer = _api.terminalCurveFlowForNode_(node) if other is None else _api.terminalCurveFlowFrom_to_(node, other)
     return (float(inner), float(outer))
 
 

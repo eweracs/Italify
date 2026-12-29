@@ -1,7 +1,8 @@
 # What’s New in Italify
 
 The release notes customers read **inside the plugin** – the Settings
-window’s *What’s New* pane, and the window that comes up after an update.
+window’s *What’s New* pane, and the window that comes up after an update –
+and on the website’s changelog page (docs/AUTHORING.md, *The changelog*).
 This file is bundled into both plugin targets; `CHANGELOG.md` is not.
 
 Same grammar as `CHANGELOG.md` (`## [X.Y.Z] – YYYY-MM-DD`, then `### Added`
@@ -16,6 +17,41 @@ Markdown understood: `**bold**`, `*italic*`, `` `code` ``, `[links](…)`.
 See RELEASING.md.
 
 ## [Unreleased]
+
+## [0.39.0] – 2026-12-29
+
+### Added
+
+- ***Spine* tag for inflection control.** Adjust how inflecting curves
+  are transformed, whether they include an explicit inflection point
+  or not.
+
+### Changed
+
+- **Speed and size optimisations.** The plugin is about a quarter
+  smaller and the filter runs up to 50 % faster.
+- **Metadata storage efficiency.** Some optimisation in how anchor
+  links and terminals are stored. Files are converted when you open them.
+- **Separate settings for neighbouring terminals.** Two terminals that
+  meet in one node can now each have their own angle, position and
+  Curve Flow.
+
+### Fixed
+
+- **Inflecting curves with explicit inflection points transform better.**
+  Curves now come out the same with and without them and stay smooth.
+  Existing such curves might change.
+- ***Keep nodes on extremes* now works correctly on quadratic outlines.**
+  Quadratic curves with two offcurves were deformed and quadratics with
+  three or more offcurves were skipped entirely. This is now fixed.
+- **Tags on pasted outlines are read correctly.** Fix Point, Curve Flow
+  and terminal settings could get ignored after copying outlines, and
+  terminals that were switched off could come back on.
+- **Linked masters using *Generate from*.** Running the filter no longer
+  writes the source’s tags into the linked master.
+- **Python scripts and linked masters.** `all_masters=True` no longer
+  writes to masters that import their data from another master. Diagonals
+  added by a script previously didn’t store their main axis.
 
 ## [0.38.1] – 2026-12-25
 
