@@ -31,5 +31,5 @@ Use is governed by the [licence terms](LICENSE.md).
 
 ## Support
 
-Questions, demos, quotes: sebastian.carewe@gmail.com – or start with the
+Questions, demos, quotes: hello@italify.sebastiancarewe.com – or start with the
 [handbook](https://www.sebastiancarewe.com/italify/handbook).
